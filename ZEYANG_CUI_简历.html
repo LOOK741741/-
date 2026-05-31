@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>崔泽洋 - 个人简历</title>
+    <meta name="description" content="崔泽洋的个人简历，应聘Web3运营/数据分析岗位">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --bg-dark: #0a0a1a;
+            --bg-card: #12122a;
+            --bg-card-hover: #1a1a3e;
+            --text-primary: #f0f0ff;
+            --text-secondary: #a0a0c0;
+            --text-muted: #6060a0;
+            --border: rgba(255,255,255,0.08);
+            --glow: rgba(102,126,234,0.3);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ========== 背景粒子 ========== */
+        .bg-particles {
+            position: fixed; inset: 0; z-index: -1;
+            background:
+                radial-gradient(ellipse at 15% 25%, rgba(102,126,234,0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 75%, rgba(118,75,162,0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, var(--bg-dark) 0%, var(--bg-dark) 100%);
+        }
+        .bg-particles::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+                radial-gradient(1.5px 1.5px at 20px 30px, rgba(255,255,255,0.25), transparent),
+                radial-gradient(1.5px 1.5px at 80px 120px, rgba(255,255,255,0.15), transparent),
+                radial-gradient(1.5px 1.5px at 150px 60px, rgba(255,255,255,0.2), transparent),
+                radial-gradient(1.5px 1.5px at 200px 180px, rgba(255,255,255,0.1), transparent),
+                radial-gradient(1.5px 1.5px at 300px 90px, rgba(255,255,255,0.22), transparent);
+            background-repeat: repeat;
+            background-size: 350px 350px;
+            animation: starTwinkle 6s ease-in-out infinite alternate;
+        }
+        @keyframes starTwinkle { 0%{opacity:.4} 100%{opacity:1} }
+
+        /* ========== 导航栏 ========== */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: rgba(10,10,26,0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 0 0;
+            transition: padding .3s;
+        }
+        .navbar.scrolled { padding: 0; background: rgba(10,10,26,0.97); }
+        .nav-inner {
+            max-width: 1100px; margin: 0 auto;
+            padding: 0 30px;
+            display: flex; justify-content: space-between; align-items: center;
+            height: 60px;
+        }
+        .nav-logo {
+            font-size: 20px; font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links { display: flex; gap: 24px; list-style: none; }
+        .nav-links a {
+            color: var(--text-secondary); text-decoration: none;
+            font-size: 13px; font-weight: 500; position: relative; padding: 4px 0;
+            transition: color .3s;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width .3s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        .nav-toggle { display: none; background: none; border: none; color: var(--text-primary); font-size: 22px; cursor: pointer; }
+
+        /* ========== 英雄区 ========== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 120px 30px 80px;
+        }
+        .hero-content { max-width: 720px; }
+        .avatar-ring {
+            position: relative; width: 160px; height: 160px; margin: 0 auto 32px;
+        }
+        .avatar-ring::before {
+            content: ''; position: absolute; inset: -8px;
+            background: conic-gradient(var(--primary), var(--secondary), var(--accent), var(--primary));
+            border-radius: 50%; animation: ringRotate 4s linear infinite;
+        }
+        @keyframes ringRotate { to { transform: rotate(360deg); } }
+        .avatar-ring::after {
+            content: ''; position: absolute; inset: -16px;
+            background: conic-gradient(var(--primary), var(--accent), var(--primary));
+            border-radius: 50%; filter: blur(18px); opacity: .35;
+            animation: ringPulse 3s ease-in-out infinite;
+        }
+        @keyframes ringPulse { 0%,100%{opacity:.25;transform:scale(1)} 50%{opacity:.45;transform:scale(1.08)} }
+        .avatar {
+            position: relative; z-index: 1;
+            width: 160px; height: 160px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 64px; font-weight: 800; color: #fff;
+            border: 3px solid rgba(255,255,255,0.15);
+        }
+
+        .hero h1 {
+            font-size: 52px; font-weight: 800; margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff 0%, #c0c0ff 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero .subtitle {
+            font-size: 20px; color: var(--primary); font-weight: 600; margin-bottom: 16px;
+        }
+        .hero .tagline {
+            font-size: 15px; color: var(--text-secondary); max-width: 560px;
+            margin: 0 auto 36px; line-height: 1.8;
+        }
+        .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 13px 30px; border-radius: 10px; font-size: 15px; font-weight: 600;
+            text-decoration: none; transition: all .3s; display: inline-flex; align-items: center; gap: 8px;
+            cursor: pointer; border: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff; box-shadow: 0 4px 24px var(--glow);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 36px var(--glow); }
+        .btn-outline {
+            background: transparent; color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+        .btn-outline:hover { background: var(--bg-card); border-color: var(--primary); }
+
+        /* ========== 通用区域 ========== */
+        .section { padding: 90px 0; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 30px; }
+        .sec-header { text-align: center; margin-bottom: 56px; }
+        .sec-title {
+            font-size: 34px; font-weight: 700; margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-sub { color: var(--text-muted); font-size: 15px; }
+
+        /* ========== 时间线 ========== */
+        .timeline { position: relative; max-width: 880px; margin: 0 auto; }
+        .timeline::before {
+            content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+            width: 2px; height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+        }
+        .tl-item {
+            position: relative; margin-bottom: 48px;
+            display: flex; justify-content: flex-end; padding-right: calc(50% + 36px);
+        }
+        .tl-item:nth-child(even) { justify-content: flex-start; padding-right: 0; padding-left: calc(50% + 36px); }
+        .tl-item::before {
+            content: ''; position: absolute; left: calc(50% - 9px);
+            width: 18px; height: 18px; background: var(--primary);
+            border-radius: 50%; border: 3px solid var(--bg-dark);
+            box-shadow: 0 0 12px var(--glow);
+        }
+        .tl-card {
+            background: var(--bg-card); border-radius: 14px; padding: 28px;
+            border: 1px solid var(--border); transition: all .3s;
+            position: relative; overflow: hidden;
+        }
+        .tl-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0); transition: transform .3s; transform-origin: left;
+        }
+        .tl-card:hover { transform: translateY(-4px); background: var(--bg-card-hover); border-color: rgba(102,126,234,0.25); }
+        .tl-card:hover::before { transform: scaleX(1); }
+        .tl-date { color: var(--primary); font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+        .tl-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+        .tl-sub { color: var(--text-muted); font-size: 13px; margin-bottom: 12px; }
+        .tl-desc { color: var(--text-secondary); font-size: 14px; line-height: 1.8; }
+        .tl-desc ul { padding-left: 18px; }
+        .tl-desc li { margin-bottom: 5px; }
+
+        /* ========== 卡片网格 ========== */
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .card {
+            background: var(--bg-card); border-radius: 14px; padding: 30px;
+            border: 1px solid var(--border); transition: all .3s; position: relative; overflow: hidden;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0); transition: transform .3s; transform-origin: left;
+        }
+        .card:hover { transform: translateY(-4px); background: var(--bg-card-hover); border-color: rgba(102,126,234,0.25); }
+        .card:hover::before { transform: scaleX(1); }
+        .card-icon {
+            width: 56px; height: 56px;
+            background: linear-gradient(135deg, rgba(102,126,234,0.18), rgba(240,147,251,0.18));
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-size: 26px; margin-bottom: 18px;
+        }
+        .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+        .card p { color: var(--text-secondary); font-size: 14px; line-height: 1.8; }
+        .card p ul { padding-left: 18px; }
+        .card p li { margin-bottom: 4px; }
+        .card .tag {
+            display: inline-block; padding: 3px 10px; border-radius: 20px;
+            font-size: 12px; font-weight: 600; margin-bottom: 12px;
+            background: rgba(102,126,234,0.15); color: var(--primary);
+        }
+
+        /* ========== 技能 ========== */
+        .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .skill-card {
+            background: var(--bg-card); border-radius: 14px; padding: 28px;
+            border: 1px solid var(--border); transition: all .3s;
+        }
+        .skill-card:hover { transform: translateY(-3px); background: var(--bg-card-hover); }
+        .skill-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .skill-card h3 span { font-size: 22px; }
+        .skill-bar-wrap { margin-bottom: 14px; }
+        .skill-bar-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+        .skill-bar-label span:first-child { color: var(--text-secondary); }
+        .skill-bar-label span:last-child { color: var(--primary); font-weight: 600; }
+        .skill-bar { height: 7px; background: rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; }
+        .skill-fill {
+            height: 100%; border-radius: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 1.2s cubic-bezier(.22,1,.36,1);
+        }
+
+        /* ========== 联系 ========== */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 20px; max-width: 800px; margin: 0 auto; }
+        .contact-card {
+            background: var(--bg-card); border-radius: 12px; padding: 22px;
+            border: 1px solid var(--border); display: flex; align-items: center; gap: 16px;
+            text-decoration: none; transition: all .3s;
+        }
+        .contact-card:hover { transform: translateY(-3px); background: var(--bg-card-hover); border-color: rgba(102,126,234,0.25); }
+        .c-icon {
+            width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+            background: linear-gradient(135deg, rgba(102,126,234,0.18), rgba(240,147,251,0.18));
+            display: flex; align-items: center; justify-content: center; font-size: 20px;
+        }
+        .c-info h4 { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-bottom: 3px; }
+        .c-info p { font-size: 14px; color: var(--text-primary); font-weight: 500; }
+
+        /* ========== 页脚 ========== */
+        .footer {
+            text-align: center; padding: 36px 30px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted); font-size: 13px;
+        }
+
+        /* ========== 淡入动画 ========== */
+        .fade-in { opacity: 0; transform: translateY(28px); transition: all .65s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex; flex-direction: column; position: absolute;
+                top: 60px; left: 0; right: 0;
+                background: rgba(10,10,26,0.97); padding: 20px 30px; gap: 16px;
+                border-bottom: 1px solid var(--border);
+            }
+            .nav-toggle { display: block; }
+            .hero h1 { font-size: 34px; }
+            .hero .subtitle { font-size: 16px; }
+            .timeline::before { left: 18px; }
+            .tl-item, .tl-item:nth-child(even) { padding-right: 0; padding-left: 48px; justify-content: flex-start; }
+            .tl-item::before, .tl-item:nth-child(even)::before { left: 10px; }
+            .cards, .skill-grid { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            .navbar, .bg-particles { display: none; }
+            body { background: #fff; color: #222; }
+            .hero { min-height: auto; padding: 40px 0; }
+            .hero h1 { -webkit-text-fill-color: #222; }
+            .tl-card, .card, .skill-card, .contact-card { background: #f8f9fa; border-color: #ddd; }
+            .sec-title { -webkit-text-fill-color: #333; }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-particles"></div>
+
+<!-- 导航 -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <div class="nav-logo">崔泽洋</div>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#summary">个人简介</a></li>
+            <li><a href="#experience">实践经历</a></li>
+            <li><a href="#skills">专业技能</a></li>
+            <li><a href="#education">教育背景</a></li>
+            <li><a href="#contact">联系方式</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- 英雄区 -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="avatar-ring"><div class="avatar">崔</div></div>
+        <h1>崔泽洋</h1>
+        <p class="subtitle">Web3 运营 / 数据分析 方向</p>
+        <p class="tagline">对 Web3 行业充满热情，曾实地参与香港 Web3 嘉年华，深入了解交易所生态与用户增长策略。擅长以数据驱动运营决策，致力于通过结构化运营提升用户体验。</p>
+        <div class="hero-btns">
+            <a href="#contact" class="btn btn-primary">📬 联系我</a>
+            <a href="#experience" class="btn btn-outline">🚀 查看经历</a>
+        </div>
+    </div>
+</section>
+
+<!-- 个人简介 -->
+<section class="section" id="summary">
+    <div class="container">
+        <div class="sec-header fade-in">
+            <h2 class="sec-title">个人简介</h2>
+            <p class="sec-sub">关于我</p>
+        </div>
+        <div class="cards fade-in">
+            <div class="card">
+                <div class="card-icon">🌐</div>
+                <h3>Web3 热忱</h3>
+                <p>对 Web3 行业怀有浓厚兴趣，曾实地参加香港 Web3 嘉年华，深入了解交易所运营模式、生态发展与社区互动策略。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>数据驱动</h3>
+                <p>熟练使用 Claude（核心逻辑引擎） | 开放代码编辑器 | HTML5 / CSS3 / JavaScript 进行数据整理与 KPI 追踪，具备基础 SQL 查询能力，可支撑运营监控与报表制作。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤝</div>
+                <h3>执行力强</h3>
+                <p>拥有活动统筹与团队管理经验（篮球赛事、训练营），能够支持端到端项目执行、跨部门协作，适应快节奏工作环境。注重细节，以结果为导向。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 实践经历 -->
+<section class="section" id="experience">
+    <div class="container">
+        <div class="sec-header fade-in">
+            <h2 class="sec-title">实践经历</h2>
+            <p class="sec-sub">实践出真知</p>
+        </div>
+        <div class="timeline fade-in">
+            <!-- 1 -->
+            <div class="tl-item">
+                <div class="tl-card">
+                    <div class="tl-date">2025.10 - 至今</div>
+                    <h3 class="tl-title">Web3 学习与个人资产管理</h3>
+                    <p class="tl-sub">自主研究 · 持续探索</p>
+                    <div class="tl-desc">
+                        <ul>
+                            <li>参加香港 Web3 嘉年华，观察交易所运营模式、生态发展及行业前沿讨论</li>
+                            <li>用 Claude 通过 Vibe Coding 工作流程从零开始开发了互动式网络简历和小游戏</li>
+                            <li>使用 Excel 构建个人资产追踪看板（数据透视表、基础收益率计算）</li>
+                            <li>进行基础收益归因分析，理解波动驱动因素与风险因子</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- 2 -->
+            <div class="tl-item">
+                <div class="tl-card">
+                    <div class="tl-date">2024.10</div>
+                    <h3 class="tl-title">青少年体育运营与社区协调</h3>
+                    <p class="tl-sub">主教练 / 活动运营负责人</p>
+                    <div class="tl-desc">
+                        <ul>
+                            <li>管理多期训练营及社区体育活动的全生命周期</li>
+                            <li>制定标准作业流程（SOP），保障现场执行顺畅</li>
+                            <li>维护 50+ 用户（学生及家长）的日常沟通</li>
+                            <li>收集持续性反馈，协调课程团队进行迭代优化</li>
+                            <li>追踪出勤率、转化漏斗、满意度评分等核心运营指标</li>
+                            <li>定期撰写运营总结报告，用于绩效评估</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- 3 -->
+            <div class="tl-item">
+                <div class="tl-card">
+                    <div class="tl-date">2024.09</div>
+                    <h3 class="tl-title">电商运营</h3>
+                    <p class="tl-sub">独立运营 · 全流程管理</p>
+                    <div class="tl-desc">
+                        <ul>
+                            <li>进行市场分析，识别价差与采购机会</li>
+                            <li>管理端到端运营周期：货源采购、质检、包装、得物平台履约</li>
+                            <li>使用 Excel 监控每日交易数据、资金周转率与物流成本</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 专业技能 -->
+<section class="section" id="skills">
+    <div class="container">
+        <div class="sec-header fade-in">
+            <h2 class="sec-title">专业技能</h2>
+            <p class="sec-sub">核心能力</p>
+        </div>
+        <div class="skill-grid fade-in">
+            <div class="skill-card">
+                <h3><span>📈</span> 数据分析与工具</h3>
+                <div class="skill-bar-wrap">
+                    <div class="skill-bar-label"><span>Excel（VLOOKUP / 透视表 / 数据清洗）</span><span>88%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-w="88"></div></div>
+                </div>
+                <div class="skill-bar-wrap">
+                    <div class="skill-bar-label"><span>SQL 基础查询</span><span>65%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-w="65"></div></div>
+                </div>
+                <div class="skill-bar-wrap">
+                    <div class="skill-bar-label"><span>数据监控与洞察</span><span>72%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-w="72"></div></div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3><span>📣</span> 活动与内容运营</h3>
+                <div class="skill-bar-wrap">
+                    <div class="skill-bar-label"><span>X (Twitter) / 小红书平台运营</span><span>82%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-w="82"></div></div>
+                </div>
+                <div class="skill-bar-wrap">
+                    <div class="skill-bar-label"><span>链上数据转化为运营文案</span><span>75%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-w="75"></div></div>
+                </div>
+                <div class="skill-bar-wrap">
+                    <div class="skill-bar-label"><span>活动 SOP 制定与执行</span><span>85%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-w="85"></div></div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3><span>🤖</span> AI 辅助工作流</h3>
+                <div class="skill-bar-wrap">
+                    <div class="skill-bar-label"><span>ChatGPT / Gemini 工具应用</span><span>80%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-w="80"></div></div>
+                </div>
+                <div class="skill-bar-wrap">
+                    <div class="skill-bar-label"><span>Claude Vibe/Coding工具应用</span><span>78%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-w="78"></div></div>
+                </div>
+                <div class="skill-bar-wrap">
+                    <div class="skill-bar-label"><span>英文阅读与跨语言沟通</span><span>70%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" data-w="70"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 教育背景 -->
+<section class="section" id="education">
+    <div class="container">
+        <div class="sec-header fade-in">
+            <h2 class="sec-title">教育背景</h2>
+            <p class="sec-sub">学无止境</p>
+        </div>
+        <div class="timeline fade-in">
+            <div class="tl-item">
+                <div class="tl-card">
+                    <div class="tl-date">2024.09 - 2027.06</div>
+                    <h3 class="tl-title">潍坊环境工程职业学院</h3>
+                    <p class="tl-sub">光伏工程技术</p>
+                    <div class="tl-desc">
+                        <ul>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-card">
+                    <div class="tl-date">2025.04 - 至今</div>
+                    <h3 class="tl-title">山东师范大学</h3>
+                    <p class="tl-sub">汉语言文学</p>
+                    <div class="tl-desc">
+                        <ul>
+                            <li>攻读自考本科学位，拓宽跨学科沟通与逻辑思维能力</li>
+                            <li>培养语言逻辑思维，提升写作与表达能力，为 Web3 运营提供内容支撑</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 联系方式 -->
+<section class="section" id="contact">
+    <div class="container">
+        <div class="sec-header fade-in">
+            <h2 class="sec-title">联系方式</h2>
+            <p class="sec-sub">期待与您交流</p>
+        </div>
+        <div class="contact-grid fade-in">
+            <a href="tel:+8613231923925" class="contact-card">
+                <div class="c-icon">📱</div>
+                <div class="c-info"><h4>电话</h4><p>(+86) 132-3192-3925</p></div>
+            </a>
+            <a href="mailto:poundx0504@gmail.com" class="contact-card">
+                <div class="c-icon">📧</div>
+                <div class="c-info"><h4>邮箱</h4><p>poundx0504@gmail.com</p></div>
+            </a>
+            <a href="https://x.com/Look741741" target="_blank" class="contact-card">
+                <div class="c-icon">🐦</div>
+                <div class="c-info"><h4>X (Twitter)</h4><p>@Look741741</p></div>
+            </a>
+            <a href="https://t.me/Look741741" target="_blank" class="contact-card">
+                <div class="c-icon">✈️</div>
+                <div class="c-info"><h4>Telegram</h4><p>@Look741741</p></div>
+            </a>
+            <a href="#" class="contact-card">
+                <div class="c-icon">💰</div>
+                <div class="c-info"><h4>Gate UID</h4><p>53712125</p></div>
+            </a>
+            <a href="#" class="contact-card">
+                <div class="c-icon">📍</div>
+                <div class="c-info"><h4>地址</h4><p>河北省邢台市平乡县建设街</p></div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>© 2024 崔泽洋 · 期待加入您的团队</p>
+</footer>
+
+<script>
+// 导航滚动高亮
+const sections = document.querySelectorAll('.section, .hero');
+const navAnchors = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.getAttribute('id'); });
+    navAnchors.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+});
+
+// 移动端菜单
+document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+}));
+
+// 淡入动画
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: .12 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+// 技能条动画
+const sObs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-fill').forEach(bar => {
+            bar.style.width = '0';
+            setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, 150);
+        });
+    }
+}), { threshold: .4 });
+document.querySelectorAll('.skill-grid').forEach(el => sObs.observe(el));
+</script>
+</body>
+</html>
